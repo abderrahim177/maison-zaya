@@ -559,11 +559,12 @@ export function createBagScene(canvas) {
     const pointerX = state.pointer.x * (state.mobile ? 0.12 : 0.24)
     const pointerY = state.pointer.y * (state.mobile ? 0.08 : 0.16)
 
-    camera.position.copy(camPos)
-    if (state.mobile) camera.position.x = camPos.x * 0.2
-    camera.position.y += idle + pointerY
+    // on phones the copy sits below the canvas, so the bag must be centred:
+    // pull both the camera and its target toward x=0 together
+    const mf = state.mobile ? 0.16 : 1
+    camera.position.set(camPos.x * mf, camPos.y + idle + pointerY, camPos.z)
     camera.position.x += pointerX
-    camera.lookAt(camTarget.x + pointerX * 0.25, camTarget.y + idle * 0.5, camTarget.z)
+    camera.lookAt(camTarget.x * mf + pointerX * 0.25, camTarget.y + idle * 0.5, camTarget.z)
 
     // slow turn of the product itself
     pivot.rotation.y = THREE.MathUtils.lerp(-0.34, 0.16, p) + Math.sin(t * 0.4) * 0.02

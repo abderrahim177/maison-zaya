@@ -35,7 +35,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <a href="#top" className="wordmark text-[13px] text-cream md:text-[15px]">
+        <a href="#top" className="wordmark whitespace-nowrap text-[13px] text-cream md:text-[15px]">
           {product.shortName}
         </a>
 
