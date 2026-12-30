@@ -4,6 +4,7 @@ import Reveal from './Reveal.jsx'
 import { cities, product } from '../../data/product.js'
 import { createOrder } from '../../lib/api.js'
 import { money } from '../../lib/format.js'
+import { asset } from '../../lib/asset.js'
 
 const EMPTY = { name: '', phone: '', address: '', city: '' }
 
@@ -77,7 +78,7 @@ export default function OrderForm() {
               <div className="flex items-center gap-4">
                 <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-white/[0.08]">
                   <img
-                    src="/img/zaya-arch.webp"
+                    src={asset('/img/zaya-arch.webp')}
                     alt="حقيبة MAISON ZAYA"
                     className="h-full w-full object-cover"
                     loading="lazy"

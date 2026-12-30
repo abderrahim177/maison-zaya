@@ -1,5 +1,6 @@
 import Reveal from './Reveal.jsx'
 import { parcelItems } from '../../data/product.js'
+import { asset } from '../../lib/asset.js'
 
 export default function Parcel() {
   return (
@@ -31,7 +32,7 @@ export default function Parcel() {
         <Reveal delay={0.1}>
           <div className="relative overflow-hidden rounded-2xl border border-white/[0.08]">
             <img
-              src="/img/zaya-parcel.webp"
+              src={asset('/img/zaya-parcel.webp')}
               alt="محتويات الطرد: الحقيبة، كيس قماشي، علبة هدية، حزام الكتف، وبطاقة"
               loading="lazy"
               className="h-full w-full object-cover"

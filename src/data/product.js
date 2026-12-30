@@ -1,3 +1,5 @@
+import { asset } from '../lib/asset.js'
+
 // Static content for the MAISON ZAYA landing page.
 // Prices in Moroccan dirhams. Copy is Arabic (RTL), the reference is Arabic too.
 
@@ -43,25 +45,25 @@ export const details = [
   {
     title: 'القفل الدوّار',
     body: 'ذهب، يُغلق بلمسة واحدة.',
-    img: '/img/zaya-clasp.webp',
+    img: asset('/img/zaya-clasp.webp'),
     alt: 'قفل ذهبي دوّار على جلد أسود',
   },
   {
     title: 'الخياطة',
     body: 'عزّ متساوٍ على حافة الغطاء.',
-    img: '/img/zaya-stitch.webp',
+    img: asset('/img/zaya-stitch.webp'),
     alt: 'خياطة يدوية على حافة الغطاء',
   },
   {
     title: 'الجلد',
     body: 'جلد إيطالي كامل الحبيبات، لا يتقشّر.',
-    img: '/img/zaya-leather.webp',
+    img: asset('/img/zaya-leather.webp'),
     alt: 'ملمس الجلد الأسود',
   },
   {
     title: 'الداخل',
     body: 'بطانة ناعمة، جيب مسحّب، وجيبان.',
-    img: '/img/zaya-interior.webp',
+    img: asset('/img/zaya-interior.webp'),
     alt: 'داخل الحقيبة',
   },
 ]

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Reveal from './Reveal.jsx'
+import { asset } from '../../lib/asset.js'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -37,7 +38,7 @@ export default function Editorial() {
       <div className="relative h-[88svh] min-h-[540px] overflow-hidden">
         <img
           ref={imgRef}
-          src="/img/zaya-editorial.webp"
+          src={asset('/img/zaya-editorial.webp')}
           alt="امرأة بجلابة سوداء تحمل حقيبة MAISON ZAYA في فناء رياض مغربي ليلاً"
           className="absolute inset-0 h-full w-full object-cover object-[58%_30%]"
           loading="lazy"

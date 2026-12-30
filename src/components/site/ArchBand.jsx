@@ -1,11 +1,12 @@
 import Reveal from './Reveal.jsx'
+import { asset } from '../../lib/asset.js'
 
 export default function ArchBand() {
   return (
     <section className="relative overflow-hidden border-t border-white/[0.06]">
       <div className="relative h-[54svh] min-h-[380px]">
         <img
-          src="/img/zaya-arch.webp"
+          src={asset('/img/zaya-arch.webp')}
           alt="الحقيبة على حافة حجرية داخل قوس مغربي عند الغروب"
           className="absolute inset-0 h-full w-full object-cover object-[45%_55%]"
           loading="lazy"
