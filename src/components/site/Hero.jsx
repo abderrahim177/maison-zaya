@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createBagScene } from '../../three/BagScene.js'
 import { heroStages, product } from '../../data/product.js'
+import { jumpTo } from '../../lib/scrollTo.js'
 
 export default function Hero() {
   const sectionRef = useRef(null)
@@ -107,6 +108,7 @@ export default function Hero() {
 
               <a
                 href="#order"
+                onClick={jumpTo('#order')}
                 className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-l from-[#d8bb7a] via-[#c8a45c] to-[#a8843f] px-7 py-3.5 text-[14px] font-semibold text-[#201a10] shadow-[0_10px_40px_-12px_rgba(200,164,92,0.7)] transition hover:brightness-110 md:mt-8 md:w-auto md:py-4"
               >
                 {product.cta}

@@ -1,4 +1,4 @@
-import { ChevronLeft, MessageCircle } from 'lucide-react'
+import { Eye, Phone } from 'lucide-react'
 import { Pill, cx } from './ui.jsx'
 import { STATUSES } from '../../lib/api.js'
 import { money2, dateShort } from '../../lib/format.js'
@@ -16,7 +16,7 @@ export default function OrdersTable({
 
   return (
     <div className="overflow-x-auto thin-scroll">
-      <table className="w-full min-w-[760px] border-collapse text-right">
+      <table className="w-full min-w-[720px] border-collapse text-right">
         <thead>
           <tr className="border-b border-[#eae5db] text-[11.5px] font-medium text-[#8b8377]">
             {selectable && (
@@ -36,7 +36,7 @@ export default function OrdersTable({
             <th className="py-3 font-medium">الحالة</th>
             <th className="py-3 font-medium">المبلغ</th>
             <th className="py-3 font-medium">التاريخ</th>
-            <th className="py-3 pl-4 font-medium" />
+            <th className="w-[74px] py-3 pl-3 font-medium" />
           </tr>
         </thead>
         <tbody>
@@ -79,21 +79,29 @@ export default function OrdersTable({
                 </td>
                 <td className="num py-3 text-[12.5px] text-[#221d16]">{money2(o.amount)}</td>
                 <td className="num py-3 text-[11.5px] text-[#8b8377]">{dateShort(o.createdAt)}</td>
-                <td className="py-3 pl-4">
-                  <div className="flex items-center justify-end gap-1.5">
+                <td className="w-[74px] py-3 pl-3">
+                  <div className="flex shrink-0 items-center justify-center gap-1">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        onOpen(o)
+                      }}
+                      className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[#a49b8c] transition hover:bg-[#f2eee5] hover:text-[#1b1712]"
+                      aria-label={`عرض ${o.ref}`}
+                    >
+                      <Eye size={14} />
+                    </button>
                     <a
                       href={`https://wa.me/212${o.phone.replace(/^0/, '')}`}
                       target="_blank"
                       rel="noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="grid h-7 w-7 place-items-center rounded-lg text-[#3f8f68] transition hover:bg-[#e9f6ef]"
+                      className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[#3f8f68] transition hover:bg-[#e9f6ef]"
                       aria-label="واتساب"
                     >
-                      <MessageCircle size={14} />
+                      <Phone size={13} />
                     </a>
-                    <span className="grid h-7 w-7 place-items-center rounded-lg text-[#a49b8c] transition group-hover:text-[#5d564b]">
-                      <ChevronLeft size={15} />
-                    </span>
                   </div>
                 </td>
               </tr>

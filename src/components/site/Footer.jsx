@@ -1,4 +1,5 @@
 import { brand, product } from '../../data/product.js'
+import { jumpTo } from '../../lib/scrollTo.js'
 
 export default function Footer() {
   return (
@@ -16,10 +17,10 @@ export default function Footer() {
           <div>
             <p className="mb-4 text-[11px] tracking-[0.16em] text-gold/70">المتجر</p>
             <ul className="space-y-2.5 text-[13px] text-sand/70">
-              <li><a href="#details" className="transition hover:text-cream">التفاصيل</a></li>
-              <li><a href="#parcel" className="transition hover:text-cream">الطرد</a></li>
-              <li><a href="#how" className="transition hover:text-cream">التوصيل والدفع</a></li>
-              <li><a href="#faq" className="transition hover:text-cream">الأسئلة</a></li>
+              <li><a href="#details" onClick={jumpTo('#details')} className="transition hover:text-cream">التفاصيل</a></li>
+              <li><a href="#parcel" onClick={jumpTo('#parcel')} className="transition hover:text-cream">الطرد</a></li>
+              <li><a href="#how" onClick={jumpTo('#how')} className="transition hover:text-cream">التوصيل والدفع</a></li>
+              <li><a href="#faq" onClick={jumpTo('#faq')} className="transition hover:text-cream">الأسئلة</a></li>
             </ul>
           </div>
 
