@@ -78,7 +78,7 @@ export default function OrderForm() {
               <div className="flex items-center gap-4">
                 <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-white/[0.08]">
                   <img
-                    src={asset('/img/zaya-arch.webp')}
+                    src={asset('/img/zaya-clasp.webp')}
                     alt="حقيبة MAISON ZAYA"
                     className="h-full w-full object-cover"
                     loading="lazy"

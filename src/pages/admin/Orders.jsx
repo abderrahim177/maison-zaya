@@ -18,6 +18,16 @@ const TABS = [
   { key: 'cancelled', label: STATUSES.cancelled.label },
 ]
 
+// the reel's dashboard groups everything it sells into these five tabs;
+// this store only produces orders, so the other four are honest zero states
+const TYPES = [
+  { key: 'all', label: 'الكل' },
+  { key: 'order', label: 'الطلبات' },
+  { key: 'booking', label: 'الحجوزات' },
+  { key: 'quote', label: 'عروض الأسعار' },
+  { key: 'shipping', label: 'الشحن' },
+]
+
 const PER = 12
 
 export default function Orders({ onMenu }) {
@@ -25,6 +35,7 @@ export default function Orders({ onMenu }) {
   const { openOrder, openNew, notify } = useAdmin()
   const loc = useLocation()
   const [tab, setTab] = useState('all')
+  const [type, setType] = useState('all')
   const [q, setQ] = useState(loc.state?.q || '')
   const [range, setRange] = useState('all')
   const [page, setPage] = useState(0)
@@ -33,6 +44,7 @@ export default function Orders({ onMenu }) {
   const filtered = useMemo(() => {
     const now = Date.now()
     return orders.filter((o) => {
+      if (type !== 'all' && type !== 'order') return false
       if (tab !== 'all' && o.status !== tab) return false
       if (range !== 'all') {
         const days = range === 'today' ? 1 : Number(range)
@@ -44,7 +56,7 @@ export default function Orders({ onMenu }) {
       }
       return true
     })
-  }, [orders, tab, q, range])
+  }, [orders, tab, type, q, range])
 
   const pages = Math.max(1, Math.ceil(filtered.length / PER))
   const current = Math.min(page, pages - 1)
@@ -145,6 +157,34 @@ export default function Orders({ onMenu }) {
             </div>
           </div>
 
+          {/* type tabs (the reel's five categories) */}
+          <div className="flex flex-wrap items-center gap-1.5 border-b border-[#eae5db] px-4 py-2.5">
+            {TYPES.map((t) => {
+              const active = type === t.key
+              const n = t.key === 'all' || t.key === 'order' ? orders.length : 0
+              return (
+                <button
+                  key={t.key}
+                  onClick={() => {
+                    setType(t.key)
+                    setPage(0)
+                  }}
+                  className={cx(
+                    'flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] transition',
+                    active
+                      ? 'bg-[#faf4e6] font-medium text-[#8a6a24] ring-1 ring-[#e4d3ac]'
+                      : 'text-[#5d564b] hover:bg-[#f4f1ea]',
+                  )}
+                >
+                  {t.label}
+                  <span className={cx('num rounded px-1 text-[10.5px]', active ? 'bg-[#f0e4c8] text-[#8a6a24]' : 'bg-[#f1eee6] text-[#8b8377]')}>
+                    {n}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+
           {/* status tabs */}
           <div className="flex flex-wrap items-center gap-1.5 border-b border-[#eae5db] px-4 py-2.5">
             {TABS.map((t) => {
@@ -213,8 +253,12 @@ export default function Orders({ onMenu }) {
           ) : (
             <EmptyState
               icon={Inbox}
-              title="لا توجد طلبات مطابقة"
-              body="جرّبي تغيير الفلتر أو البحث بكلمة أخرى. الطلبات الجديدة من الموقع تظهر هنا مباشرة."
+              title={type === 'all' || type === 'order' ? 'لا توجد طلبات مطابقة' : 'لا توجد عناصر بعد'}
+              body={
+                type === 'all' || type === 'order'
+                  ? 'جرّبي تغيير الفلتر أو البحث بكلمة أخرى. الطلبات الجديدة من الموقع تظهر هنا مباشرة.'
+                  : 'هذا المتجر يستقبل الطلبات فقط، لذلك لا شيء في هذا القسم بعد.'
+              }
               action={
                 <Btn size="sm" onClick={openNew} className="mt-1">
                   <Plus size={13} /> إضافة طلب يدويًا
