@@ -10,7 +10,7 @@ import { downloadCsv, dateShort } from '../../lib/format.js'
 import { useAdmin } from '../../components/admin/ctx.js'
 
 const TABS = [
-  { key: 'all', label: 'الكل' },
+  { key: 'all', label: 'كل الحالات' },
   { key: 'pending', label: STATUSES.pending.label },
   { key: 'confirmed', label: STATUSES.confirmed.label },
   { key: 'shipped', label: STATUSES.shipped.label },
